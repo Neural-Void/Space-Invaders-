@@ -25,6 +25,8 @@ game = Game(SCREEN_WIDTH, SCREEN_HEIGHT, OFFSET)
 SHOOT_LASER = pygame.USEREVENT
 pygame.time.set_timer(SHOOT_LASER, 300)
 
+#Custom timer event spawninf MysteryShip at random intervals (4-8 seconds)
+
 MYSTERYSHIP = pygame.USEREVENT + 1
 pygame.time.set_timer(MYSTERYSHIP, random.randint(4000,8000))
 
@@ -35,6 +37,8 @@ while True:
 
         if event.type == SHOOT_LASER and game.run:
             game.alien_shoot_laser()
+
+        #Trigger MysteryShip spawn while game is running and reschule timer
 
         if event.type == MYSTERYSHIP and game.run:
             game.create_mystery_ship()
@@ -49,7 +53,10 @@ while True:
         game.spaceship_group.update()
         game.move_aliens()
         game.alien_lasers_group.update()
-        game.myster_ship_group.update()
+        
+        #updates active MysteryShip position and off screen bounds 
+        
+        game.mystery_ship_group.update()
         game.check_for_collisions()
 
 
@@ -64,7 +71,10 @@ while True:
         obstacle.blocks_group.draw(screen)
     game.aliens_group.draw(screen)
     game.alien_lasers_group.draw(screen)
-    game.myster_ship_group.draw(screen)
+
+    # Draw MysteryShip onto screen if active
+    
+    game.mystery_ship_group.draw(screen)
 
 
 
