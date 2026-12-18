@@ -77,7 +77,7 @@ class Game:
 #spawn new mystery ship instance across top lane
     
     def create_mystery_ship(self):
-        self.myster_ship_group.add(MysteryShip(self.screen_width, self.offset))
+        self.mystery_ship_group.add(MysteryShip(self.screen_width, self.offset))
 
     def check_for_collisions(self):
         #spaceship
@@ -88,7 +88,7 @@ class Game:
                     
                     #remove player laser and mystery ship when hit
                 
-                if pygame.sprite.spritecollide(laser_sprite, self.myster_ship_group, True):
+                if pygame.sprite.spritecollide(laser_sprite, self.mystery_ship_group, True):
                     laser_sprite.kill()
 
                 for obstacle in self.obstacles:
@@ -129,5 +129,5 @@ class Game:
         
         #clear any active mystery ship when restarting the game
         
-        self.myster_ship_group.empty()
+        self.mystery_ship_group.empty()
         self.obstacles = self.create_obstacles()
