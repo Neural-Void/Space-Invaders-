@@ -18,6 +18,9 @@ class Game:
         self.create_aliens()
         self.aliens_direction = 1
         self.alien_lasers_group = pygame.sprite.Group()
+        
+        #single sprite group for periodic bonus mystery ship
+        
         self.myster_ship_group = pygame.sprite.GroupSingle()
         self.lives = 3
         self.run = True
@@ -70,7 +73,9 @@ class Game:
             random_alien = random.choice(self.aliens_group.sprites())
             laser_sprite = Laser(random_alien.rect.center, -6, self.screen_height)
             self.alien_lasers_group.add(laser_sprite)
-
+            
+#spawn new mystery ship instance across top lane
+    
     def create_mystery_ship(self):
         self.myster_ship_group.add(MysteryShip(self.screen_width, self.offset))
 
@@ -80,6 +85,9 @@ class Game:
             for laser_sprite in self.spaceship_group.sprite.lasers_group:
                 if pygame.sprite.spritecollide(laser_sprite, self.aliens_group, True):
                     laser_sprite.kill()
+                    
+                    #remove player laser and mystery ship when hit
+                
                 if pygame.sprite.spritecollide(laser_sprite, self.myster_ship_group, True):
                     laser_sprite.kill()
 
@@ -118,5 +126,8 @@ class Game:
         self.aliens_group.empty()
         self.alien_lasers_group.empty()
         self.create_aliens()
+        
+        #clear any active mystery ship when restarting the game
+        
         self.myster_ship_group.empty()
         self.obstacles = self.create_obstacles()
